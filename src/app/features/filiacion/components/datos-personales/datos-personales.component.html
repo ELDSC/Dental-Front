@@ -1,0 +1,130 @@
+<div class="filiacion-container">
+  <!-- Tabs & Actions -->
+  <div class="tabs-header">
+    <div class="tabs">
+      <button class="tab-btn active">Datos Personales</button>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="guardarDatos()">
+    <!-- Formulario de Datos -->
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nombres</label>
+        <input type="text" formControlName="nombres" />
+      </div>
+      <div class="form-group">
+        <label>Apellido Paterno</label>
+        <input type="text" formControlName="apellidoPaterno" />
+      </div>
+      <div class="form-group">
+        <label>Apellido Materno</label>
+        <input type="text" formControlName="apellidoMaterno" />
+      </div>
+
+      <div class="form-group">
+        <label>Documento</label>
+        <div class="input-group">
+          <select class="doc-select" formControlName="tipoDocumento">
+            <option value="DNI">DNI</option>
+            <option value="RUC">RUC</option>
+            <option value="CE">CE</option>
+            <option value="Pasaporte">Pasaporte</option>
+          </select>
+          <input type="text" formControlName="documento" class="doc-input" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <div class="input-group">
+          <div class="country-code">
+            <img src="https://flagcdn.com/w20/pe.png" alt="PE" width="16" />
+            <span>+51</span>
+          </div>
+          <input type="text" formControlName="telefono" class="phone-input" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+      </div>
+
+      <div class="form-group">
+        <label>Fecha de nacimiento</label>
+        <div class="input-icon">
+          <input type="date" formControlName="fechaNacimiento" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Sexo</label>
+        <select formControlName="sexo">
+          <option value="Hombre">Hombre</option>
+          <option value="Mujer">Mujer</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Dirección</label>
+        <input type="text" formControlName="direccion" />
+      </div>
+
+      <div class="form-group full-width">
+        <label>Notas</label>
+        <textarea rows="2" formControlName="notas"></textarea>
+      </div>
+    </div>
+
+    <!-- Botón Guardar central (para cuando esté en modo edición) -->
+    <div class="save-action">
+      <button class="btn-guardar" type="submit" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+
+  <!-- Sección Familiar -->
+  <div class="familiar-section">
+    
+    <div class="table-container">
+      <table class="familiar-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Nº doc</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Apoderado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (parent.cliente()?.familiares?.length) {
+            @for (f of parent.cliente()!.familiares; track f.id) {
+              <tr>
+                <td>
+                  <div class="familiar-name">{{ f.nombres }} {{ f.apellidos }}</div>
+                  <div class="relacion-text">{{ f.relacion }}</div>
+                </td>
+                <td>{{ f.documento ? f.tipoDocumento + ' ' + f.documento : 'Sin documento' }}</td>
+                <td>{{ f.telefonoCompleto || f.telefono || '-' }}</td>
+                <td>{{ f.email || '-' }}</td>
+                <td>
+                  @if (f.esApoderado) {
+                    <span class="apoderado-badge">Sí</span>
+                  } @else {
+                    -
+                  }
+                </td>
+              </tr>
+            }
+          } @else {
+            <tr>
+              <td colspan="5" class="empty-state">No hay familiares registrados</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <button class="btn-nuevo-registro" type="button" (click)="agregarFamiliar()">Nuevo Registro</button>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+/* Global component styles */
+
+/* Material Icons — filled variant */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Dialog panel override */
+.paciente-dialog .mat-mdc-dialog-container {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* Elimina el padding interno que Material aplica al surface */
+.paciente-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.paciente-dialog {
+  max-width: 800px !important;
+}

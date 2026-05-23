@@ -1,0 +1,42 @@
+@use '@angular/material' as mat;
+@import 'variables';
+@import 'components';
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: mat.$cyan-palette,
+    typography: Roboto,
+    density: 0
+  ));
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: $font-family;
+  background: $bg-color;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 12px !important;
+}
+
+/* Snackbars para Notificaciones */
+.success-snackbar {
+  --mdc-snackbar-container-color: #059669; /* Verde esmeralda */
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mdc-snackbar-action-focus-state-layer-color: rgba(255, 255, 255, 0.2);
+  --mat-mdc-snack-bar-button-color: #ffffff;
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #dc2626; /* Rojo brillante */
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mdc-snackbar-action-focus-state-layer-color: rgba(255, 255, 255, 0.2);
+  --mat-mdc-snack-bar-button-color: #ffffff;
+}
+
+body {
+  color: $text-color;
+}

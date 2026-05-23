@@ -1,0 +1,242 @@
+<div class="modal-wrap">
+
+  <!-- Header -->
+  <div class="modal-header">
+    <span class="modal-title">Crear nuevo paciente</span>
+    <button class="close-btn" type="button" (click)="cerrar()" [disabled]="guardando()">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-body" [class.two-col]="mostrarMasDatos()">
+
+      <!-- ══ COLUMNA IZQUIERDA ══ -->
+      <div class="col-left">
+        <span class="section-title">Documentos obligatorios</span>
+
+        <!-- Documento -->
+        <div class="field-group">
+          <label class="field-label">Documento <span class="req">*</span></label>
+          <div class="doc-row"
+               [class.is-error]="form.controls.documento.invalid && form.controls.documento.touched"
+               [class.is-disabled]="form.controls.documento.disabled">
+            <select class="tipo-doc-select" formControlName="tipoDocumento">
+              @for (t of tiposDocumento; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+            <div class="divider-v"></div>
+            <input
+              class="doc-input"
+              type="text"
+              placeholder="98765431"
+              formControlName="documento"
+            />
+          </div>
+          @if (form.controls.documento.invalid && form.controls.documento.touched) {
+            @if (form.controls.documento.hasError('required')) {
+              <p class="field-error">Por favor ingrese su documento</p>
+            } @else if (form.controls.documento.hasError('pattern')) {
+              @if (form.controls.tipoDocumento.value === 'DNI') {
+                <p class="field-error">El DNI debe tener exactamente 8 números</p>
+              } @else if (form.controls.tipoDocumento.value === 'RUC') {
+                <p class="field-error">El RUC debe tener exactamente 11 números</p>
+              } @else {
+                <p class="field-error">Documento inválido (caracteres no permitidos)</p>
+              }
+            }
+          }
+          <label class="check-row">
+            <input type="checkbox"
+                   [checked]="form.controls.documento.disabled"
+                   (change)="onSinDocumento($any($event.target).checked)" />
+            <span>No tiene</span>
+          </label>
+        </div>
+
+        <!-- Nombres -->
+        <div class="field-group">
+          <label class="field-label">Nombres <span class="req">*</span></label>
+          <input
+            class="field-input"
+            [class.is-error]="form.controls.nombres.invalid && form.controls.nombres.touched"
+            type="text"
+            placeholder="Maria Clara"
+            formControlName="nombres"
+          />
+          @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
+            @if (form.controls.nombres.hasError('required')) {
+              <p class="field-error">Campo requerido</p>
+            } @else if (form.controls.nombres.hasError('pattern')) {
+              <p class="field-error">Solo se permiten letras</p>
+            } @else if (form.controls.nombres.hasError('minlength')) {
+              <p class="field-error">Mínimo 2 caracteres</p>
+            }
+          }
+        </div>
+
+        <!-- Apellidos -->
+        <div class="field-group">
+          <label class="field-label">Apellidos <span class="req">*</span></label>
+          <div class="apellidos-row">
+            <input
+              class="field-input"
+              [class.is-error]="form.controls.apellidoPaterno.invalid && form.controls.apellidoPaterno.touched"
+              type="text"
+              placeholder="Paterno"
+              formControlName="apellidoPaterno"
+            />
+            <input
+              class="field-input"
+              type="text"
+              placeholder="Materno (opcional)"
+              formControlName="apellidoMaterno"
+            />
+          </div>
+          @if (form.controls.apellidoPaterno.invalid && form.controls.apellidoPaterno.touched) {
+            @if (form.controls.apellidoPaterno.hasError('required')) {
+              <p class="field-error">Apellido paterno requerido</p>
+            } @else if (form.controls.apellidoPaterno.hasError('pattern')) {
+              <p class="field-error">Solo se permiten letras en el apellido paterno</p>
+            }
+          }
+          @if (form.controls.apellidoMaterno.invalid && form.controls.apellidoMaterno.touched) {
+            @if (form.controls.apellidoMaterno.hasError('pattern')) {
+              <p class="field-error">Solo se permiten letras en el apellido materno</p>
+            }
+          }
+        </div>
+
+        <!-- Teléfono -->
+        <div class="field-group">
+          <label class="field-label">Teléfono <span class="req">*</span></label>
+          <div class="tel-row"
+               [class.is-error]="form.controls.telefono.invalid && form.controls.telefono.touched"
+               [class.is-disabled]="form.controls.telefono.disabled">
+            <select class="pais-select" [(ngModel)]="codigoPais" [ngModelOptions]="{standalone: true}">
+              @for (p of codigosPais; track p.code) {
+                <option [value]="p.code">{{ p.flag }} {{ p.code }}</option>
+              }
+            </select>
+            <div class="divider-v"></div>
+            <input
+              class="tel-input"
+              type="tel"
+              placeholder="Ejemplo: 999 123 4567"
+              formControlName="telefono"
+            />
+          </div>
+          @if (form.controls.telefono.invalid && form.controls.telefono.touched) {
+            @if (form.controls.telefono.hasError('required')) {
+              <p class="field-error">Campo requerido</p>
+            } @else if (form.controls.telefono.hasError('pattern')) {
+              <p class="field-error">Debe tener exactamente 9 números</p>
+            }
+          }
+          <label class="check-row">
+            <input type="checkbox"
+                   [checked]="form.controls.telefono.disabled"
+                   (change)="onSinTelefono($any($event.target).checked)" />
+            <span>No tiene</span>
+          </label>
+        </div>
+
+        <div class="divider-h"></div>
+
+        <!-- Footer izquierdo -->
+        <div class="left-footer">
+          <label class="check-row">
+            <input type="checkbox" formControlName="tieneApoderado" />
+            <span>Tiene un apoderado</span>
+          </label>
+          <button type="button" class="btn-mas-datos" (click)="toggleMasDatos()">
+            @if (mostrarMasDatos()) {
+              <span class="material-symbols-outlined">chevron_left</span> Menos datos
+            } @else {
+              Más datos <span class="material-symbols-outlined">chevron_right</span>
+            }
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ COLUMNA DERECHA: Datos opcionales ══ -->
+      @if (mostrarMasDatos()) {
+        <div class="col-right">
+          <span class="section-title">Datos opcionales</span>
+
+          <div class="field-group">
+            <label class="field-label">Email</label>
+            <input class="field-input" type="email" formControlName="email" />
+            @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+              <p class="field-error">Email inválido</p>
+            }
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">F. nacimiento</label>
+            <input class="field-input" type="date" formControlName="fechaNacimiento" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Sexo</label>
+            <select class="field-select" formControlName="sexo">
+              <option value="">Seleccionar</option>
+              @for (op of opcionesSexo; track op) {
+                <option [value]="op">{{ op }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Fuente captación</label>
+            <select class="field-select" formControlName="fuenteCaptacion">
+              <option value="">Seleccione una opción</option>
+              @for (op of opcionesFuente; track op) {
+                <option [value]="op">{{ op }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Aseguradora</label>
+            <select class="field-select" formControlName="aseguradora">
+              <option value="">Seleccionar</option>
+              @for (op of opcionesSeguro; track op) {
+                <option [value]="op">{{ op }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Etiqueta</label>
+            <button type="button" class="btn-add-etiqueta" (click)="abrirModalEtiquetas()">
+              <span class="material-symbols-outlined">
+                {{ selectedEtiqueta() ? 'sell' : 'add_circle' }}
+              </span>
+              {{ selectedEtiqueta() ? selectedEtiqueta() : 'Seleccionar Etiqueta' }}
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Notas / Observaciones</label>
+            <textarea class="field-input" rows="3" placeholder="Comentarios adicionales" formControlName="notas"></textarea>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn-cancel" type="button" (click)="cerrar()" [disabled]="guardando()">
+        Cancelar
+      </button>
+      <button class="btn-crear" type="submit" [disabled]="guardando()">
+        @if (guardando()) {
+          <mat-spinner diameter="16"></mat-spinner>
+        }
+        Crear
+      </button>
+    </div>
+  </form>
+</div>

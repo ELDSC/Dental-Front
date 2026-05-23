@@ -1,0 +1,113 @@
+.profile-container {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Roboto', sans-serif;
+  height: calc(100vh - 60px); // Subtract topbar
+  box-sizing: border-box;
+}
+
+.profile-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.patient-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+
+  .patient-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+  }
+  
+  .patient-age {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0 0 4px 0;
+  }
+  
+  .patient-date {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.profile-nav {
+  display: flex;
+  flex-direction: column;
+  
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    background: transparent;
+    transition: all 0.2s;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    
+    .material-symbols-outlined {
+      font-size: 20px;
+      color: #94a3b8;
+      transition: color 0.2s;
+    }
+
+    &:hover:not(.disabled) {
+      background: #f8fafc;
+      color: #1e293b;
+      .material-symbols-outlined { color: #64748b; }
+    }
+
+    &.active {
+      background: #06b6d4;
+      color: white;
+      border-left-color: #0891b2;
+      .material-symbols-outlined { color: white; }
+    }
+
+    &.disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+  }
+}
+
+.profile-content {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+  overflow-y: auto;
+  position: relative;
+}
+
+.loading-state, .error-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.error-state {
+  color: #64748b;
+  font-size: 16px;
+}

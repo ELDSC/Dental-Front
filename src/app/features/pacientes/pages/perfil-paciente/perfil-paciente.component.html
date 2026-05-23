@@ -1,0 +1,37 @@
+<div class="profile-container">
+  @if (cargando()) {
+    <div class="loading-state"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (cliente(); as c) {
+    <!-- Sidebar -->
+    <aside class="profile-sidebar">
+      <div class="patient-card">
+        <h2 class="patient-name">{{ c.nombreCompleto }}</h2>
+        <p class="patient-age">26 años</p>
+        <p class="patient-date">Creado el 11 may 2026</p>
+      </div>
+
+      <nav class="profile-nav">
+        <!-- Enlace activo funcional -->
+        <a routerLink="filiacion" routerLinkActive="active" class="nav-item">
+          <span class="material-symbols-outlined">person</span> Filiación
+        </a>
+        
+        <!-- Enlaces visuales deshabilitados -->
+        <a class="nav-item disabled"><span class="material-symbols-outlined">description</span> Historia clínica</a>
+        <a class="nav-item disabled"><span class="material-symbols-outlined">dentistry</span> Odontograma</a>
+        <a class="nav-item disabled"><span class="material-symbols-outlined">medical_information</span> Periodontograma</a>
+        <a class="nav-item disabled"><span class="material-symbols-outlined">health_and_safety</span> Ortodoncia</a>
+        <a class="nav-item disabled"><span class="material-symbols-outlined">receipt_long</span> Estado de cuenta</a>
+        <a class="nav-item disabled"><span class="material-symbols-outlined">prescriptions</span> Prescripciones</a>
+        <a class="nav-item disabled"><span class="material-symbols-outlined">folder</span> Archivos</a>
+      </nav>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="profile-content">
+      <router-outlet></router-outlet>
+    </main>
+  } @else {
+    <div class="error-state">Paciente no encontrado</div>
+  }
+</div>

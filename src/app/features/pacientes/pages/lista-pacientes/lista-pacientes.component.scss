@@ -1,0 +1,330 @@
+/* ─── Page Layout ─────────────────────────────────────────────────── */
+.pacientes-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 0 32px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ─── Tabs ────────────────────────────────────────────────────────── */
+.tabs-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 0;
+  padding: 0 24px;
+  background: #fff;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 14px 16px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  line-height: 1;
+
+  &.active {
+    color: #0891b2;
+    border-bottom-color: #0891b2;
+  }
+
+  &:hover:not(.active) {
+    color: #334155;
+  }
+}
+
+/* ─── Toolbar ─────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pacientes-count {
+  font-size: 13px;
+  color: #64748b;
+  white-space: nowrap;
+
+  .sep {
+    color: #cbd5e1;
+    margin: 0 6px;
+  }
+
+  strong {
+    color: #1e293b;
+    font-weight: 600;
+  }
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.btn-nuevo {
+  background: #0891b2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #0e7490;
+  }
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  overflow: hidden;
+  height: 36px;
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #334155;
+  width: 220px;
+  outline: none;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+}
+
+.search-btn {
+  background: none;
+  border: none;
+  border-left: 1px solid #e2e8f0;
+  padding: 0 8px;
+  cursor: pointer;
+  color: #64748b;
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: #f1f5f9;
+    color: #0891b2;
+  }
+}
+
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #0891b2;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.15s;
+
+  &:hover { background: #f1f5f9; }
+}
+
+/* ─── Global Styles para MatMenu ─── */
+::ng-deep .pacientes-menu {
+  border-radius: 8px !important;
+  padding: 8px 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+
+  .menu-item-cyan {
+    color: #0891b2 !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    
+    .icon-cyan {
+      color: #0891b2 !important;
+      margin-right: 12px !important;
+      font-size: 20px !important;
+      display: flex;
+      align-items: center;
+    }
+
+    &:hover {
+      background-color: #f0fbff !important;
+    }
+  }
+}
+
+/* ─── Loading / Empty ─────────────────────────────────────────────── */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 0;
+  color: #94a3b8;
+
+  .empty-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .empty-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+
+  .empty-sub {
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+/* ─── Table ───────────────────────────────────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.pacientes-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+
+  /* Header row */
+  .mat-mdc-header-row {
+    background: #2d3748;
+    height: 44px;
+  }
+
+  .mat-mdc-header-cell {
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: none;
+    padding: 0 16px;
+  }
+
+  /* Data rows */
+  .mat-mdc-row {
+    height: 58px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background 0.1s;
+
+    &:hover {
+      background: #f8fafc;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .mat-mdc-cell {
+    font-size: 13.5px;
+    color: #475569;
+    padding: 0 16px;
+    border-bottom: none;
+    vertical-align: middle;
+  }
+}
+
+/* ─── Patient Name ─────────────────────────────────────────────────── */
+.patient-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* ─── Descripción ───────────────────────────────────────────────────── */
+.descripcion-text {
+  font-size: 13px;
+  color: #64748b;
+  max-width: 380px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  cursor: default;
+}
+
+/* ─── Acciones column ───────────────────────────────────────────────── */
+.col-acciones {
+  text-align: right !important;
+  width: 140px;
+}
+
+.btn-ver-perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #0891b2;
+  border-radius: 7px;
+  color: #0891b2;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background: #0891b2;
+    color: #fff;
+  }
+}
+
+/* ─── Misc ────────────────────────────────────────────────────────── */
+.dash {
+  color: #94a3b8;
+  font-size: 13.5px;
+}
+
+.comment-text {
+  font-size: 13px;
+  color: #64748b;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  cursor: default;
+}
+
+/* ─── Paginator ───────────────────────────────────────────────────── */
+.paginator {
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.tags-row { display: flex; gap: 6px; flex-wrap: wrap; .tag-chip { background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 12px; border: 1px solid #bae6fd; white-space: nowrap; } }
