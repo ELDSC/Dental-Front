@@ -1,59 +1,72 @@
-# DentalFrontend
+# 🦷 Dental-Front
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+¡Bienvenido al repositorio frontend de **Dental-Front**! Este proyecto es una aplicación web moderna diseñada para la gestión integral de una clínica odontológica. Proporciona una interfaz de usuario elegante, rápida y receptiva para administrar pacientes, historias clínicas, familiares y más.
 
-## Development server
+## 🚀 Tecnologías Utilizadas
 
-To start a local development server, run:
+Este proyecto ha sido desarrollado utilizando las siguientes tecnologías:
 
-```bash
-ng serve
+*   **Framework:** [Angular](https://angular.dev/) (Versión 17+ con nueva sintaxis de control de flujo `@if`, `@for`).
+*   **Lenguaje:** TypeScript.
+*   **Estilos:** SCSS (Sass) con diseño 100% responsivo y variables globales.
+*   **Iconos:** Material Symbols (Google Fonts).
+
+## ✨ Características Principales
+
+*   **Gestión de Pacientes:** 
+    *   Creación, edición y visualización de perfiles de pacientes.
+    *   Sistema de etiquetas visuales personalizadas.
+*   **Filiación y Familiares:** 
+    *   Registro de datos personales y asignación de familiares directos.
+    *   Definición de apoderados legales.
+*   **UI/UX Moderna:** 
+    *   Diseño limpio con micro-interacciones.
+    *   Modales personalizados, botones con estados interactivos y tablas dinámicas.
+*   **Arquitectura Modular:** 
+    *   Dividido en módulos funcionales (Pacientes, Filiación, Historia Clínica, Estado de Cuenta).
+
+## 🛠️ Requisitos Previos
+
+Asegúrate de tener instalado lo siguiente en tu entorno local:
+
+*   [Node.js](https://nodejs.org/) (v18.x o superior recomendado).
+*   [Angular CLI](https://angular.io/cli) (v17+).
+
+## 💻 Instalación y Uso Local
+
+Sigue estos pasos para ejecutar el proyecto en tu máquina local:
+
+1.  **Clona el repositorio:**
+    ```bash
+    git clone https://github.com/ELDSC/Dental-Front.git
+    cd Dental-Front
+    ```
+
+2.  **Instala las dependencias:**
+    ```bash
+    npm install
+    ```
+
+3.  **Ejecuta el servidor de desarrollo:**
+    ```bash
+    ng serve
+    ```
+
+4.  **Abre tu navegador:**
+    Navega a `http://localhost:4200/`. La aplicación se recargará automáticamente si cambias cualquiera de los archivos fuente.
+
+## 📁 Estructura del Proyecto
+
+```text
+src/
+├── app/
+│   ├── core/           # Modelos, guardias, interceptores y servicios globales
+│   ├── features/       # Módulos de características (Pacientes, Filiación, etc.)
+│   ├── layouts/        # Componentes de diseño estructural (Sidebar, Header)
+│   └── shared/         # Componentes, pipes y utilidades reutilizables
+├── environments/       # Variables de entorno (desarrollo y producción)
+└── styles/             # Hojas de estilo globales y variables SCSS
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+*Desarrollado para ofrecer la mejor experiencia en la gestión odontológica.*
